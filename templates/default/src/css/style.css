@@ -1,0 +1,258 @@
+/* A neutral grey ramp that flips with the OS color scheme. Light by default;
+   dark kicks in via prefers-color-scheme. Change these tokens to restyle the
+   whole site at once. */
+:root {
+  color-scheme: light dark;
+  --ink: #111111; /* strong text: name, headings, links */
+  --body: #555555; /* paragraph text, tagline, descriptions */
+  --muted: #999999; /* dates, secondary */
+  --rule: #e5e5e5; /* borders / hairlines */
+  --wash: #f2f2f2; /* avatar / fill background */
+  --bg: #ffffff;
+  --measure: 36rem;
+  --space: 1.4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eeeeee;
+    --body: #bbbbbb;
+    --muted: #888888;
+    --rule: #4e4e4e;
+    --wash: #383838;
+    --bg: #222222;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+    Arial, sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Identity header ---- */
+
+.site-header {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4.5rem var(--space) 0;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.avatar {
+  flex: none;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.identity-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.site-name {
+  font-weight: 500;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.site-tagline {
+  color: var(--body);
+  font-size: 0.94rem;
+}
+
+.site-nav {
+  max-width: var(--measure);
+  margin: 1.6rem auto 0;
+  padding: 0 var(--space);
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* ---- Content ---- */
+
+.content {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2.5rem var(--space);
+}
+
+.content h1 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 1.5rem;
+}
+
+.content h2 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 3rem 0 1.25rem;
+}
+
+.content p,
+.content li {
+  color: var(--body);
+}
+
+.content a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.content a:hover {
+  border-bottom-color: var(--ink);
+}
+
+/* External links get a small outward arrow. */
+.content a[href^="http"]::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 0.15em;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.content ul {
+  padding-left: 1.1rem;
+}
+
+.content li {
+  margin: 0.35rem 0;
+}
+
+/* ---- Entry list: gray date on the left, content on the right ---- */
+
+.entries {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1.25rem;
+  padding: 1rem 0;
+}
+
+.entry-date {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.05rem;
+  white-space: nowrap;
+}
+
+.entry-title,
+.content a.entry-title {
+  display: inline-block;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.content a.entry-title:hover {
+  border-bottom-color: var(--ink);
+}
+
+.entry-desc {
+  margin: 0.25rem 0 0;
+  color: var(--body);
+}
+
+/* ---- Single post ---- */
+
+.post-header {
+  margin-bottom: 2rem;
+}
+
+.post-header h1 {
+  margin-bottom: 0.4rem;
+}
+
+.post-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.post-back {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+/* ---- Footer ---- */
+
+.site-footer {
+  max-width: var(--measure);
+  margin: 3rem auto 0;
+  padding: 2rem var(--space) 4rem;
+}
+
+.site-footer p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+@media (max-width: 30rem) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}

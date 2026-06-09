@@ -1,0 +1,11 @@
+{
+  "title": "Your Name",
+  "tagline": "What you do, in one line.",
+  "initials": "YN",
+  "author": "Your Name",
+  "links": [
+    { "text": "Email", "url": "mailto:you@example.com" },
+    { "text": "GitHub", "url": "https://github.com/yourname" },
+    { "text": "Mastodon", "url": "https://mastodon.social/@you" }
+  ]
+}

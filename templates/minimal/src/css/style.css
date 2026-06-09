@@ -1,0 +1,160 @@
+/* A centered one-page "calling card". Neutral grey ramp that flips with the OS
+   color scheme. Change these tokens to restyle everything at once. */
+:root {
+  color-scheme: light dark;
+  --ink: #111111; /* name, links */
+  --body: #555555; /* tagline, intro */
+  --muted: #9a9a9a; /* separators, secondary */
+  --wash: #f2f2f2; /* avatar background */
+  --accent: #111111; /* link hover underline */
+  --bg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0f0f0;
+    --body: #b3b3b3;
+    --muted: #777777;
+    --wash: #333333;
+    --accent: #f0f0f0;
+    --bg: #161616;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  background: var(--bg);
+  color: var(--body);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+    Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: 100%;
+  max-width: 30rem;
+  padding: 22vh 1.5rem 4rem;
+  text-align: center;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 5.25rem;
+  height: 5.25rem;
+  margin: 0 auto 1.6rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--wash);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.tagline {
+  margin: 0.5rem 0 0;
+  color: var(--body);
+  font-size: 1.05rem;
+}
+
+.intro {
+  margin: 1.75rem auto 0;
+  max-width: 26rem;
+  color: var(--body);
+}
+
+.intro p {
+  margin: 0 0 0.9rem;
+}
+
+.intro code {
+  font-size: 0.85em;
+  color: var(--ink);
+}
+
+.intro a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--muted);
+}
+
+.intro a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.links {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+.links a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.links a:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* Middot separators between links. */
+.links a + a {
+  margin-left: 1.4rem;
+  position: relative;
+}
+
+.links a + a::before {
+  content: "·";
+  position: absolute;
+  left: -0.85rem;
+  color: var(--muted);
+  border: 0;
+}
+
+/* External links get a small outward arrow. */
+.links a[href^="http"]::after,
+.intro a[href^="http"]::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 0.12em;
+  color: var(--muted);
+  font-size: 0.8em;
+  border: 0;
+}
+
+@media (max-width: 26rem) {
+  .card {
+    padding-top: 14vh;
+  }
+  .links a + a {
+    margin-left: 1.2rem;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Your Name",
+  "tagline": "What you do, in one line.",
+  "initials": "YN",
+  "author": "Your Name",
+  "url": "https://example.com",
+  "nav": [
+    { "text": "Home", "url": "/" },
+    { "text": "Projects", "url": "/projects/" },
+    { "text": "Writing", "url": "/writing/" }
+  ]
+}

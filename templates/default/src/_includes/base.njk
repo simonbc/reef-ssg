@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{{ description or site.tagline }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="{{ '/css/style.css' | url }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="identity" href="{{ '/' | url }}">
+        <span class="avatar" aria-hidden="true">{% if site.avatar %}<img src="{{ site.avatar | url }}" alt="" />{% else %}{{ site.initials }}{% endif %}</span>
+        <span class="identity-text">
+          <span class="site-name">{{ site.title }}</span>
+          <span class="site-tagline">{{ site.tagline }}</span>
+        </span>
+      </a>
+    </header>
+    <nav class="site-nav">
+      {% for item in site.nav %}
+        <a href="{{ item.url | url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.text }}</a>
+      {% endfor %}
+    </nav>
+
+    <main class="content">
+      {{ content | safe }}
+    </main>
+
+    <footer class="site-footer">
+      <p>© {{ site.author }}</p>
+    </footer>
+  </body>
+</html>

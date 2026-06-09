@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ site.title }}</title>
+    <meta name="description" content="{{ description or site.tagline }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="{{ '/css/style.css' | url }}" />
+  </head>
+  <body>
+    <main class="card">
+      <span class="avatar" aria-hidden="true">{% if site.avatar %}<img src="{{ site.avatar | url }}" alt="" />{% else %}{{ site.initials }}{% endif %}</span>
+      <h1 class="name">{{ site.title }}</h1>
+      <p class="tagline">{{ site.tagline }}</p>
+
+      <div class="intro">
+        {{ content | safe }}
+      </div>
+
+      <nav class="links">
+        {% for link in site.links %}<a href="{{ link.url | url }}">{{ link.text }}</a>{% endfor %}
+      </nav>
+    </main>
+  </body>
+</html>
